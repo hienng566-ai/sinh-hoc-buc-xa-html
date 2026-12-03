@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Phân liều Siêu phân đoạn (Hyperfractionation) trong Xạ trị — Nhóm 5, ĐH KHTN ĐHQG-HCM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      /* Charter base tokens adapted to Navy (#1a365d) & thesis typography */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #1a365d;
+      --primary-hover: #122643;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e8f0;
+      --on-primary-container: #1a365d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Semantic & Phase colors */
+      --positive: #2d5a4a;
+      --positive-bg: #e6f2ed;
+      --warning: #8a6a35;
+      --warning-bg: #f6efe0;
+      --error-bg: #fbeaea;
+      --phase-comp: #2b6cb0;
+      --phase-comp-bg: #e6f0fa;
+      --focus: #1a365d;
+
+      /* Data series */
+      --data-1: #1a365d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #2b6cb0;
+      --data-context: #c2bba9;
+      --primary-area: rgba(26, 54, 93, 0.12);
+
+      /* Fonts: Thesis standard Times New Roman 13pt */
+      --font-headline: 'Times New Roman', Times, serif;
+      --font-body: 'Times New Roman', Times, serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+      --body-size: 13pt;
+      --label-size: 0.78rem;
+
+      /* Shape & effects */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter treatment) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .inst-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-primary);
+      letter-spacing: -0.01em;
+    }
+    .title-band .lede {
+      color: color-mix(in srgb, var(--on-primary) 84%, var(--primary));
+      margin: 0;
+      max-width: 72ch;
+      font-size: 12.5pt;
+      text-align: left;
+    }
+
+    /* Navigation Tabs */
+    .tab-nav-wrap {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .tab-nav {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.75rem 0.85rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .tab-btn:hover {
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      background: var(--background);
+    }
+
+    /* Main Layout */
+    .page-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Thesis prose rules */
+    p, li {
+      text-align: justify;
+      margin-top: 0;
+      margin-bottom: var(--space-md);
+    }
+    .prose-col { max-width: 72ch; }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .section-head:first-child { margin-top: 0; }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      text-align: left;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      text-align: left;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+    .figure-delta {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+      text-align: left;
+    }
+    .figure-delta.ok { color: var(--positive); }
+    .figure-delta.err { color: var(--error); }
+
+    .two-col-tool {
+      display: grid;
+      grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-even {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Controls & Inputs */
+    .control-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .field-group {
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      text-align: left;
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+    select { padding-right: 1.6rem; font-family: var(--font-label); }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-md);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover { background: var(--primary-container); }
+    .btn-warning {
+      background: var(--error);
+      color: var(--on-error);
+      border: 1px solid var(--error);
+      border-radius: var(--rounded);
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Formula Box & Callouts */
+    .formula-box {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      border-top: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+    }
+    .formula-caption {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      text-align: left;
+    }
+
+    .callout {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      border-left: 4px solid var(--outline);
+      background: var(--surface-container-low);
+      margin: var(--space-md) 0;
+    }
+    .callout.ok { border-left-color: var(--positive); background: var(--positive-bg); }
+    .callout.warn { border-left-color: var(--warning); background: var(--warning-bg); }
+    .callout.err { border-left-color: var(--error); background: var(--error-bg); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: var(--space-md) 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+    }
+    th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      border-bottom: var(--hairline);
+    }
+    td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Figures 3.1 - 3.6 Grid */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .fig-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+    }
+    .fig-svg-box {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .fig-caption {
+      font-size: 12pt;
+      line-height: 1.45;
+      color: var(--on-surface);
+      text-align: justify;
+      margin: 0;
+    }
+    .fig-source {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      text-align: left;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 360px;
+      position: relative;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 300px;
+      min-height: 300px;
+      width: 100%;
+    }
+
+    /* Timeline 3-phase for Module 4 */
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .swatch.ok { background: var(--positive); }
+    .swatch.err { background: var(--error); }
+    .swatch.comp { background: var(--phase-comp); }
+
+    .fx-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 4px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      margin-top: var(--space-sm);
+    }
+    .fx-cell {
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.15rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      line-height: 1.2;
+      color: var(--on-primary);
+    }
+    .fx-cell.ok { background: var(--positive); }
+    .fx-cell.err { background: var(--error); }
+    .fx-cell.comp { background: var(--phase-comp); }
+    .fx-cell small { display: block; opacity: 0.9; font-size: 0.62rem; }
+
+    /* Step badges */
+    .step-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      margin-right: var(--space-xs);
+    }
+    .tag-stamp {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-note {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-xl) var(--space-xl);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 820px) {
+      .two-col-tool { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .title-band, .tab-nav, .page-grid, .footer-note {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .tab-btn { padding: 0.6rem 0.65rem; font-size: 0.76rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <p class="inst-kicker">Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM · Khoa Vật lý – Vật lý Kỹ thuật · Nhóm 5</p>
+      <h1>Phân liều Siêu phân đoạn (Hyperfractionation) trong Xạ trị</h1>
+      <p class="lede">Cơ sở Sinh học Bức xạ, Mô phỏng Tính toán Liều Sinh học Hiệu dụng (BED / EQD2), Hiệu chỉnh Sai sót Phân liều và Bằng chứng Lâm sàng</p>
+    </div>
+  </header>
+
+  <nav class="tab-nav-wrap" aria-label="Điều hướng các mục báo cáo">
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn" role="tab" id="nav-tab1" aria-selected="true" onclick="switchTab('tab1')">1. Trang chủ &amp; Tổng quan</button>
+      <button class="tab-btn" role="tab" id="nav-tab2" aria-selected="false" onclick="switchTab('tab2')">2. Cơ sở Lý thuyết</button>
+      <button class="tab-btn" role="tab" id="nav-tab3" aria-selected="false" onclick="switchTab('tab3')">3. Module 1: BED/EQD2</button>
+      <button class="tab-btn" role="tab" id="nav-tab4" aria-selected="false" onclick="switchTab('tab4')">4. Module 2: Tái sinh</button>
+      <button class="tab-btn" role="tab" id="nav-tab5" aria-selected="false" onclick="switchTab('tab5')">5. Module 3: Chuyển đổi</button>
+      <button class="tab-btn" role="tab" id="nav-tab6" aria-selected="false" onclick="switchTab('tab6')">6. Module 4: Sửa sai liều</button>
+      <button class="tab-btn" role="tab" id="nav-tab7" aria-selected="false" onclick="switchTab('tab7')">7. Bằng chứng Lâm sàng</button>
+      <button class="tab-btn" role="tab" id="nav-tab8" aria-selected="false" onclick="switchTab('tab8')">8. Nhóm 5 &amp; GVHD</button>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+    <!-- TAB 1: TRANG CHỦ & TỔNG QUAN -->
+    <section id="tab1" class="tab-panel active" role="tabpanel" aria-labelledby="nav-tab1">
+      <div class="section-head">
+        <h2>1. Tổng quan Đề tài Phân liều Siêu phân đoạn (Hyperfractionation)</h2>
+        <div class="section-sub">Định nghĩa lâm sàng, mục tiêu tăng tỷ số điều trị (Therapeutic Ratio) và cấu trúc hệ thống tính toán</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-label">Liều phân đoạn HFX chuẩn</div>
+          <div class="figure-value">1.1 – 1.2 Gy</div>
+          <div class="figure-delta">2 lần/ngày · Khoảng cách &ge; 6 giờ</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Tăng tổng liều RTOG 9003</div>
+          <div class="figure-value">81.6 Gy / 68 fx</div>
+          <div class="figure-delta ok">+16.6% liều vật lý so với 70 Gy chuẩn</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Lợi ích kiểm soát tại chỗ</div>
+          <div class="figure-value">+8% đến +19%</div>
+          <div class="figure-delta ok">EORTC 22791 &amp; RTOG 9003 (HNSCC)</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Cải thiện sống còn (MARCH)</div>
+          <div class="figure-value">+8.2% OS (5 năm)</div>
+          <div class="figure-delta ok">Nhóm HFX trong phân tích gộp Lancet</div>
+        </div>
+      </div>
+
+      <div class="two-col-even">
+        <div class="figure-card prose-col">
+          <h3>Đặt vấn đề và Bản chất của Hyperfractionation</h3>
+          <p>Trong xạ trị ngoài thông thường (Conventional Fractionation), liều chuẩn thường được phân chia thành 1.8 – 2.0 Gy mỗi suất chiếu, 1 suất/ngày, 5 ngày/tuần. Tuy nhiên, đối với các khối u tăng sinh nhanh như ung thư biểu mô tế bào vảy vùng đầu – cổ (HNSCC), phác đồ chuẩn thường gặp giới hạn về độc tính mô lành phản ứng muộn khi muốn nâng tổng liều nhằm tối ưu hóa xác suất kiểm soát bướu (TCP).</p>
+          <p><strong>Phân liều siêu phân đoạn (Hyperfractionation – HFX)</strong> là chiến lược phân chia tổng liều thành nhiều phân suất nhỏ hơn (&le; 1.2 Gy/suất), chiếu 2 suất mỗi ngày với khoảng nghỉ tối thiểu 6 giờ (ưu tiên &ge; 6–8 giờ để hoàn tất sửa chữa tổn thương dưới liều chết ở mô lành), giữ nguyên tổng thời gian điều trị toàn phần (thường 6–7 tuần) và <em>nâng tổng liều vật lý</em> cao hơn phác đồ chuẩn.</p>
+          <p>Cơ sở sinh học cốt lõi dựa trên sự khác biệt về hệ số <strong>&alpha;/&beta;</strong> giữa mô bướu/mô phản ứng sớm (&alpha;/&beta; &approx; 10 Gy) và mô lành phản ứng muộn (&alpha;/&beta; &approx; 3 Gy). Khi giảm kích thước liều mỗi phân liều $d$, độ cong trên đường cong sống sót tế bào của mô lành muộn được bảo vệ mạnh mẽ hơn so với mô bướu, cho phép tăng BED mô bướu mà vẫn giữ nguyên hoặc giảm nhẹ BED mô lành muộn.</p>
+        </div>
+
+        <div class="figure-card">
+          <h3>So sánh nhanh các Chiến lược Phân liều</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phác đồ</th>
+                  <th class="num">d (Gy)</th>
+                  <th class="num">Số suất</th>
+                  <th class="num">Thời gian</th>
+                  <th>Đặc điểm sinh học</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Chuẩn (CF)</strong></td>
+                  <td class="num">2.0</td>
+                  <td class="num">35</td>
+                  <td class="num">7 tuần</td>
+                  <td>Mốc tham chiếu, 10 Gy/tuần</td>
+                </tr>
+                <tr>
+                  <td><strong>Siêu phân đoạn (HFX)</strong></td>
+                  <td class="num">1.2</td>
+                  <td class="num">68</td>
+                  <td class="num">7 tuần</td>
+                  <td>2 fx/ngày, tăng tổng liều 81.6 Gy, bảo vệ mô muộn</td>
+                </tr>
+                <tr>
+                  <td><strong>Gia tốc (AF - CHART)</strong></td>
+                  <td class="num">1.5</td>
+                  <td class="num">36</td>
+                  <td class="num">12 ngày</td>
+                  <td>3 fx/ngày, triệt tiêu tái tăng sinh (T &lt; T<sub>k</sub>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Giảm phân đoạn (HypoFX)</strong></td>
+                  <td class="num">&gt; 2.5</td>
+                  <td class="num">Ít</td>
+                  <td class="num">Ngắn</td>
+                  <td>Áp dụng cho bướu &alpha;/&beta; thấp (tuyến tiền liệt, vú)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="switchTab('tab3')">Mở Module 1: Tính BED &amp; EQD2</button>
+            <button class="btn-secondary" onclick="switchTab('tab6')">Mở Module 4: Ca sửa sai liều</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CƠ SỞ LÝ THUYẾT SINH HỌC BỨC XẠ -->
+    <section id="tab2" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab2">
+      <div class="section-head">
+        <h2>2. Cơ sở Lý thuyết Sinh học Bức xạ</h2>
+        <div class="section-sub">Mô hình Tuyến tính – Toàn phương (LQ), Quy tắc 5R, Ý nghĩa &alpha;/&beta;, Phương trình BED/EQD2 và Chú thích Hình 3.1 – 3.6</div>
+      </div>
+
+      <div class="two-col-even">
+        <div class="figure-card prose-col">
+          <h3>2.1 Mô hình Tuyến tính – Toàn phương (LQ) &amp; Hệ số &alpha;/&beta;</h3>
+          <p>Theo mô hình Linear-Quadratic (LQ), phân suất sống sót tế bào $S(d)$ sau một liều đơn $d$ (Gy) được biểu diễn bởi sự kết hợp giữa tổn thương đứt gãy chuỗi kép DNA trực tiếp theo cơ chế đơn vết (tỷ lệ bậc nhất $\alpha d$) và sự tương tác giữa hai tổn thương dưới liều chết (tỷ lệ bậc hai $\beta d^2$):</p>
+          <div class="formula-box">
+            $$S(d) = \exp\left(-\alpha d - \beta d^2\right) \implies E = -\ln(S_n) = n(\alpha d + \beta d^2) = D(\alpha + \beta d)$$
+            <div class="formula-caption">Trong đó $n$ là số suất chiếu, $D = n \cdot d$ là tổng liều vật lý (Gy), $\alpha$ (Gy<sup>-1</sup>) và $\beta$ (Gy<sup>-2</sup>) đặc trưng cho độ nhạy phân liều.</div>
+          </div>
+          <p>Đại lượng <strong>$\alpha/\beta$ (alpha-beta value)</strong> có thứ nguyên là Gray (Gy), là mức liều tại đó thành phần chết tế bào tuyến tính và thành phần toàn phương bằng nhau ($\alpha d = \beta d^2 \iff d = \alpha/\beta$). Theo Joiner &amp; Bentzen, $\alpha/\beta$ là thước đo độ nhạy với kích thước phân liều (fractionation sensitivity):</p>
+          <ul>
+            <li><strong>Mô phản ứng sớm &amp; hầu hết bướu biểu mô ($\alpha/\beta \approx 7\text{–}20\text{ Gy}$, chuẩn $10\text{ Gy}$):</strong> Đường cong sống sót ít cong, ít nhạy với thay đổi liều phân đoạn $d$.</li>
+            <li><strong>Mô lành phản ứng muộn ($\alpha/\beta \approx 0.5\text{–}6\text{ Gy}$, chuẩn $3\text{ Gy}$; tủy sống $\approx 2\text{ Gy}$):</strong> Đường cong sống sót cong rõ rệt, rất nhạy với kích thước liều phân đoạn $d$; giảm $d$ giúp giảm mạnh độc tính muộn.</li>
+            <li><strong>Ngoại lệ hiện đại:</strong> Một số khối u phát triển chậm như ung thư tuyến tiền liệt ($\alpha/\beta \approx 1.5\text{ Gy}$) và ung thư vú ($\alpha/\beta \approx 3\text{–}4\text{ Gy}$) có $\alpha/\beta$ thấp hơn mô lành xung quanh, dẫn tới ứng dụng giảm phân đoạn (hypofractionation).</li>
+          </ul>
+        </div>
+
+        <div class="figure-card prose-col">
+          <h3>2.2 Năm chữ R của Sinh học Xạ trị (5 Rs) &amp; Phương trình BED / EQD2</h3>
+          <p>Hiệu quả của xạ trị phân liều được chi phối bởi 4 yếu tố kinh điển của Withers và chữ R thứ 5 do Steel bổ sung:</p>
+          <ul>
+            <li><strong>Repair (Sửa chữa tổn thương dưới liều chết – SLDR):</strong> Xảy ra giữa các phân suất chiếu ($T_{1/2} \approx 0.5\text{–}1.5\text{ h}$ ở mô sớm và $4\text{–}5\text{ h}$ ở mô muộn). HFX tận dụng khoảng nghỉ $\ge 6\text{ h}$ để mô lành muộn sửa chữa tối đa DNA.</li>
+            <li><strong>Redistribution (Tái phân bố chu kỳ tế bào):</strong> Giữa các suất chiếu, tế bào sống sót ở pha S (kháng xạ) chuyển dịch sang pha G2/M (rất nhạy xạ), làm tăng khả năng tiêu diệt bướu ở suất chiếu tiếp theo.</li>
+            <li><strong>Repopulation (Tái tăng sinh):</strong> Bảo vệ mô lành phản ứng sớm nhưng gây bất lợi nếu kéo dài tổng thời gian điều trị bướu vượt quá thời điểm khởi phát $T_k$ ($\approx 21\text{–}28\text{ ngày}$).</li>
+            <li><strong>Reoxygenation (Tái oxy hóa):</strong> Tế bào bướu thiếu oxy (hypoxic, hệ số OER $\approx 2.5\text{–}3.0$) được tái cung cấp oxy giữa các suất chiếu khi các tế bào giàu oxy ngoại vi bị tiêu diệt.</li>
+            <li><strong>Radiosensitivity (Độ nhạy xạ nội tại):</strong> Đặc trưng bởi phân suất sống sót ở liều 2 Gy ($\text{SF}_2$), giải thích sự khác biệt đáp ứng giữa các loại mô học.</li>
+          </ul>
+          <div class="formula-box">
+            $$\text{BED} = \frac{E}{\alpha} = n \cdot d \left(1 + \frac{d}{\alpha/\beta}\right) \qquad \text{EQD2}_{\alpha/\beta} = D \cdot \frac{d + \alpha/\beta}{2 + \alpha/\beta}$$
+            <div class="formula-caption">Lưu ý: Giá trị BED phụ thuộc $\alpha/\beta$ nên không so sánh trực tiếp $\text{Gy}_{10}$ với $\text{Gy}_3$. EQD2 quy đổi phác đồ về tổng liều tương đương ở phân liều chuẩn 2 Gy.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>2.3 Hệ thống Hình minh họa và Chú thích (Hình 3.1 – 3.6)</h3>
+        <div class="section-sub">Các sơ đồ cơ chế sinh học bức xạ chuẩn hóa trong báo cáo Chuyên đề Hyperfractionation</div>
+      </div>
+
+      <div class="fig-grid">
+        <!-- Hình 3.1 -->
+        <div class="fig-card">
+          <div class="fig-svg-box">
+            <svg viewBox="0 0 320 175" width="100%" aria-hidden="true">
+              <line x1="40" y1="15" x2="40" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <line x1="40" y1="145" x2="300" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <text x="12" y="25" font-size="10" fill="var(--on-surface-variant)">SF</text>
+              <text x="260" y="162" font-size="10" fill="var(--on-surface-variant)">Liều (Gy)</text>
+              <!-- alpha/beta high (10 Gy) -->
+              <path d="M 40 25 Q 150 58 280 120" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+              <!-- alpha/beta low (3 Gy) -->
+              <path d="M 40 25 Q 140 32 230 140" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="5,3"/>
+              <!-- Multi-fraction straight effective line -->
+              <line x1="40" y1="25" x2="290" y2="75" stroke="var(--positive)" stroke-width="1.8"/>
+              <text x="190" y="50" font-size="9" fill="var(--positive)" font-weight="bold">HFX (nhiều suất nhỏ)</text>
+              <text x="195" y="102" font-size="9" fill="var(--primary)" font-weight="bold">&alpha;/&beta; = 10 Gy (Bướu)</text>
+              <text x="130" y="133" font-size="9" fill="var(--tertiary)" font-weight="bold">&alpha;/&beta; = 3 Gy (Mô muộn)</text>
+            </svg>
+          </div>
+          <p class="fig-caption"><strong>Hình 3.1:</strong> Đường cong sống sót tế bào theo mô hình LQ (thang logarit). Mô lành muộn (&alpha;/&beta; = 3 Gy) có vai uốn cong mạnh hơn bướu (&alpha;/&beta; = 10 Gy). Khi chia thành nhiều phân liều nhỏ (HFX), vai đường cong được lặp lại nhiều lần, bảo tồn mô muộn tốt hơn.</p>
+          <div class="fig-source">Nguồn: Hall &amp; Giaccia (2018), Radiobiology for the Radiologist; Joiner &amp; van der Kogel (2018).</div>
+        </div>
+
+        <!-- Hình 3.2 -->
+        <div class="fig-card">
+          <div class="fig-svg-box">
+            <svg viewBox="0 0 320 175" width="100%" aria-hidden="true">
+              <rect x="20" y="15" width="75" height="32" rx="3" fill="var(--error-bg)" stroke="var(--error)" stroke-width="1.5"/>
+              <text x="57" y="35" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--error)">DSB (DNA)</text>
+              <line x1="95" y1="31" x2="128" y2="31" stroke="var(--primary)" stroke-width="1.5"/>
+              <rect x="128" y="15" width="80" height="32" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="168" y="35" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--primary)">ATM / ATR</text>
+              <line x1="168" y1="47" x2="168" y2="68" stroke="var(--primary)" stroke-width="1.5"/>
+              <rect x="120" y="68" width="96" height="30" rx="3" fill="var(--warning-bg)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="168" y="87" text-anchor="middle" font-size="10.5" font-weight="bold" fill="var(--tertiary)">CHK1/2 (P)</text>
+              <line x1="168" y1="98" x2="168" y2="118" stroke="var(--primary)" stroke-width="1.5"/>
+              <rect x="30" y="118" width="125" height="36" rx="3" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+              <text x="92" y="134" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--positive)">Ức chế CDC25A/C</text>
+              <text x="92" y="147" text-anchor="middle" font-size="9" fill="var(--positive)">Bất hoạt Cyclin/CDK</text>
+              <rect x="175" y="118" width="125" height="36" rx="3" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="237" y="134" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--primary)">Chặn pha S &amp; G2/M</text>
+              <text x="237" y="147" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">Ngừng nguyên phân để sửa DNA</text>
+            </svg>
+          </div>
+          <p class="fig-caption"><strong>Hình 3.2:</strong> Cơ chế kích hoạt điểm kiểm soát chu kỳ tế bào (G1, S, G2 sớm/muộn) sau đứt gãy sợi kép DNA (DSB). ATM/ATR phosphoryl hóa CHK1/2 làm bất hoạt CDC25A/C, khóa phức hợp Cyclin/CDK để ngăn tế bào bước vào nguyên phân trước khi sửa chữa DNA.</p>
+          <div class="fig-source">Nguồn: Basic Clinical Radiobiology (5th ed.), Bảng 2.2 &amp; Hình 2.6.</div>
+        </div>
+
+        <!-- Hình 3.3 -->
+        <div class="fig-card">
+          <div class="fig-svg-box">
+            <svg viewBox="0 0 320 175" width="100%" aria-hidden="true">
+              <line x1="42" y1="15" x2="42" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <line x1="42" y1="145" x2="300" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <text x="10" y="25" font-size="9.5" fill="var(--on-surface-variant)">D (Gy)</text>
+              <text x="200" y="162" font-size="9.5" fill="var(--on-surface-variant)">&larr; Giảm d (Gy/suất)</text>
+              <!-- Late responding steeper -->
+              <path d="M 60 120 Q 150 95 275 22" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+              <!-- Early responding flatter -->
+              <path d="M 60 95 Q 160 82 275 55" fill="none" stroke="var(--tertiary)" stroke-width="2.2" stroke-dasharray="5,3"/>
+              <text x="180" y="34" font-size="9.5" fill="var(--primary)" font-weight="bold">Mô muộn (dốc đứng)</text>
+              <text x="195" y="75" font-size="9.5" fill="var(--tertiary)" font-weight="bold">Mô sớm / Bướu</text>
+            </svg>
+          </div>
+          <p class="fig-caption"><strong>Hình 3.3:</strong> Đường cong đồng hiệu ứng (Isoeffect) biểu diễn tổng liều dung nạp $D$ theo kích thước phân liều $d$. Đường cong mô phản ứng muộn dốc hơn rõ rệt so với mô sớm, chứng minh việc giảm $d$ (sang phải) cho phép nâng tổng liều dung nạp đáng kể.</p>
+          <div class="fig-source">Nguồn: Withers et al., Basic Clinical Radiobiology (5th ed.), Hình 9.1.</div>
+        </div>
+
+        <!-- Hình 3.4 -->
+        <div class="fig-card">
+          <div class="fig-svg-box">
+            <svg viewBox="0 0 320 175" width="100%" aria-hidden="true">
+              <line x1="40" y1="15" x2="40" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <line x1="40" y1="145" x2="300" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <line x1="155" y1="20" x2="155" y2="145" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="155" y="158" text-anchor="middle" font-size="9.5" fill="var(--error)" font-weight="bold">Tk = 28 ngày</text>
+              <path d="M 40 135 L 155 55 L 285 28" fill="none" stroke="var(--positive)" stroke-width="2" stroke-dasharray="3,3"/>
+              <path d="M 40 135 L 155 55 L 285 62" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+              <text x="195" y="25" font-size="9" fill="var(--positive)">BED lý thuyết (không tái sinh)</text>
+              <text x="190" y="80" font-size="9" fill="var(--error)" font-weight="bold">Sụt giảm -K(T - Tk)</text>
+            </svg>
+          </div>
+          <p class="fig-caption"><strong>Hình 3.4:</strong> Ảnh hưởng của tái tăng sinh bộc phát tế bào bướu sau thời điểm khởi phát $T_k = 28$ ngày. Khi $T &gt; T_k$, mỗi ngày kéo dài làm thất thoát liều sinh học tương đương hệ số $K \approx 0.6\text{–}0.7\text{ Gy/ngày}$.</p>
+          <div class="fig-source">Nguồn: Chương 3 (Mục 3.3.1); Fowler (1989) &amp; Hall (2018), Bảng 23.4.</div>
+        </div>
+
+        <!-- Hình 3.5 -->
+        <div class="fig-card">
+          <div class="fig-svg-box">
+            <svg viewBox="0 0 320 175" width="100%" aria-hidden="true">
+              <line x1="42" y1="15" x2="42" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <line x1="42" y1="145" x2="300" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <path d="M 50 142 C 130 142, 165 22, 285 20" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+              <line x1="42" y1="81" x2="175" y2="81" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="175" y1="81" x2="175" y2="145" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <circle cx="175" cy="81" r="4" fill="var(--tertiary)"/>
+              <text x="12" y="25" font-size="9.5" fill="var(--on-surface-variant)">TCP</text>
+              <text x="183" y="84" font-size="9.5" fill="var(--tertiary)" font-weight="bold">TCP 50% (N = 0.7)</text>
+              <text x="175" y="160" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">D50 / Liều tăng dần</text>
+            </svg>
+          </div>
+          <p class="fig-caption"><strong>Hình 3.5:</strong> Đường cong Sigma của xác suất kiểm soát bướu $\text{TCP} = \exp(-N_0 \cdot \text{SF})$ theo phân phối Poisson. Đạt TCP = 37% khi trung bình còn 1 tế bào sinh dòng ($N=1$) và TCP = 50% khi $N = 0.7$ tế bào.</p>
+          <div class="fig-source">Nguồn: Basic Clinical Radiobiology (5th ed.), Hình 8.5 &amp; Phương trình 5.1, 7.2.</div>
+        </div>
+
+        <!-- Hình 3.6 -->
+        <div class="fig-card">
+          <div class="fig-svg-box">
+            <svg viewBox="0 0 320 175" width="100%" aria-hidden="true">
+              <line x1="42" y1="15" x2="42" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <line x1="42" y1="145" x2="300" y2="145" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <path d="M 60 120 Q 170 70 280 28" fill="none" stroke="var(--positive)" stroke-width="2.3"/>
+              <path d="M 60 120 Q 170 95 280 72" fill="none" stroke="var(--error)" stroke-width="2.3"/>
+              <text x="180" y="34" font-size="9.5" fill="var(--positive)" font-weight="bold">&Delta;T &ge; 6h (Sửa chữa hoàn toàn)</text>
+              <text x="165" y="96" font-size="9.5" fill="var(--error)" font-weight="bold">&Delta;T &lt; 6h (Sửa chữa dở dang Hm)</text>
+              <text x="170" y="162" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">Khoảng thời gian giữa 2 suất chiếu (&Delta;T)</text>
+            </svg>
+          </div>
+          <p class="fig-caption"><strong>Hình 3.6:</strong> Đường cong Isoeffect trong trường hợp sửa chữa dở dang (Incomplete repair) khi khoảng cách giữa các suất chiếu trong ngày bị rút ngắn dưới 6 giờ, làm tăng thành phần $H_m$ và tăng độc tính mô lành muộn.</p>
+          <div class="fig-source">Nguồn: Joiner &amp; van der Kogel (2018), 5th ed., Basic Clinical Radiobiology, Hình 9.9, tr. 106.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODULE 1 - BED & EQD2 KHÔNG TÁI SINH -->
+    <section id="tab3" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab3">
+      <div class="section-head">
+        <h2>3. Module 1: Tính BED &amp; EQD2 Không Tái Sinh</h2>
+        <div class="section-sub">So sánh trực tiếp phác đồ Chuẩn RTOG 9003 (70 Gy / 35 fx) với Siêu phân đoạn HFX (81.6 Gy / 68 fx) và tùy chỉnh tham số</div>
+      </div>
+
+      <div class="two-col-tool">
+        <div class="control-panel">
+          <h3>Tham số Phác đồ Tùy chỉnh (B)</h3>
+          <div class="field-group">
+            <label class="field-label" for="m1-d-num">Liều mỗi phân suất $d$ (Gy)</label>
+            <div class="input-pair">
+              <input type="range" id="m1-d-range" min="0.8" max="4.0" step="0.05" value="1.2" oninput="m1SyncDFromRange(this.value)">
+              <input type="number" id="m1-d-num" min="0.5" max="10" step="0.05" value="1.2" oninput="m1SyncDFromNum(this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m1-n-num">Tổng số suất chiếu $n$ (fx)</label>
+            <div class="input-pair">
+              <input type="range" id="m1-n-range" min="10" max="85" step="1" value="68" oninput="m1SyncNFromRange(this.value)">
+              <input type="number" id="m1-n-num" min="1" max="120" step="1" value="68" oninput="m1SyncNFromNum(this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m1-ab-tumor">Hệ số &alpha;/&beta; Mô bướu (Gy)</label>
+            <input type="number" id="m1-ab-tumor" min="1" max="25" step="0.5" value="10" oninput="calcModule1()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m1-ab-late">Hệ số &alpha;/&beta; Mô lành muộn (Gy)</label>
+            <input type="number" id="m1-ab-late" min="1" max="10" step="0.5" value="3" oninput="calcModule1()">
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="loadM1Preset('hfx')">RTOG 9003 HFX (81.6/68)</button>
+            <button class="btn-secondary" onclick="loadM1Preset('eortc')">EORTC 22791 (80.5/70)</button>
+            <button class="btn-secondary" onclick="loadM1Preset('chart')">CHART (54/36)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <div class="figure-label">Tổng liều vật lý D (Tùy chỉnh)</div>
+              <div class="figure-value" id="m1-out-D">81.6 Gy</div>
+              <div class="figure-delta" id="m1-out-D-diff">+11.6 Gy so với Chuẩn 70 Gy</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">BED Bướu (&alpha;/&beta; = <span id="m1-lbl-abt">10</span>)</div>
+              <div class="figure-value" id="m1-out-bedt">91.39 Gy</div>
+              <div class="figure-delta ok" id="m1-out-bedt-diff">+8.8% so với Chuẩn (84.00 Gy)</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">EQD2 Bướu</div>
+              <div class="figure-value" id="m1-out-eqd2t">76.16 Gy</div>
+              <div class="figure-delta ok" id="m1-out-eqd2t-diff">Chuẩn: 70.00 Gy</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">BED Mô muộn (&alpha;/&beta; = <span id="m1-lbl-abl">3</span>)</div>
+              <div class="figure-value" id="m1-out-bedl">114.24 Gy</div>
+              <div class="figure-delta ok" id="m1-out-bedl-diff">-2.1% so với Chuẩn (116.67 Gy)</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="figure-label">Biểu đồ đối chiếu RTOG 9003 Chuẩn (70 Gy / 35 fx) vs Phác đồ đang xét</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-m1"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MODULE 2 - TÍNH BED CÓ TÁI SINH -->
+    <section id="tab4" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab4">
+      <div class="section-head">
+        <h2>4. Module 2: Tính BED Có Tái Sinh (Repopulation)</h2>
+        <div class="section-sub">Phương trình có ngưỡng khởi phát $T_k = 28$ ngày, hệ số sụt giảm $K = 0.7\text{ Gy/ngày}$ và mô phỏng kéo dài thời gian điều trị</div>
+      </div>
+
+      <div class="formula-box">
+        $$\text{BED}_{\text{repop}} = n \cdot d \left(1 + \frac{d}{\alpha/\beta}\right) - K \cdot (T - T_k) \quad \text{khi } T > T_k \qquad \text{với } K = \frac{\ln 2}{\alpha \cdot T_{\text{pot}}}$$
+        <div class="formula-caption">Nếu $T \le T_k$ thì thành phần trừ hao tổn thất tái tăng sinh bằng $0$. Giá trị mặc định lâm sàng đầu cổ: $T_k = 28$ ngày, $K = 0.7$ Gy/ngày.</div>
+      </div>
+
+      <div class="two-col-tool">
+        <div class="control-panel">
+          <h3>Tham số Động học &amp; Thời gian</h3>
+          <div class="field-group">
+            <label class="field-label" for="m2-d">Liều mỗi suất $d$ (Gy)</label>
+            <input type="number" id="m2-d" min="0.5" max="10" step="0.05" value="1.2" oninput="calcModule2()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m2-n">Số suất chiếu $n$ (fx)</label>
+            <input type="number" id="m2-n" min="1" max="120" step="1" value="68" oninput="calcModule2()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m2-ab">Hệ số &alpha;/&beta; bướu (Gy)</label>
+            <input type="number" id="m2-ab" min="1" max="25" step="0.5" value="10" oninput="calcModule2()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m2-T-num">Tổng thời gian điều trị thực tế $T$ (ngày)</label>
+            <div class="input-pair">
+              <input type="range" id="m2-T-range" min="10" max="80" step="1" value="46" oninput="m2SyncTFromRange(this.value)">
+              <input type="number" id="m2-T-num" min="1" max="120" step="1" value="46" oninput="m2SyncTFromNum(this.value)">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m2-Tk">Thời điểm khởi phát $T_k$ (ngày)</label>
+            <input type="number" id="m2-Tk" min="0" max="60" step="1" value="28" oninput="calcModule2()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m2-K">Hệ số sụt giảm $K$ (Gy/ngày)</label>
+            <input type="number" id="m2-K" min="0" max="2.5" step="0.05" value="0.7" oninput="calcModule2()">
+          </div>
+          <div class="btn-row">
+            <button class="btn-warning" onclick="simulateDelay5Days()">Mô phỏng Trễ 5 ngày (+5d)</button>
+            <button class="btn-secondary" onclick="resetModule2()">Khôi phục T = 46 ngày</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <div class="figure-label">BED Gốc (Không tái sinh)</div>
+              <div class="figure-value" id="m2-out-raw">91.39 Gy</div>
+              <div class="figure-delta">Tổng liều D = <span id="m2-out-D">81.6</span> Gy</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">Hao hụt do tái tăng sinh</div>
+              <div class="figure-value" id="m2-out-loss">-12.60 Gy</div>
+              <div class="figure-delta err" id="m2-out-loss-note">T - Tk = 18 ngày &gt; 0</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">BED Thực tế (Có tái sinh)</div>
+              <div class="figure-value" id="m2-out-net">78.79 Gy</div>
+              <div class="figure-delta ok" id="m2-out-eqd2">EQD2 thực = 65.66 Gy</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="figure-label">Đồ thị sụt giảm BED thực tế theo tổng thời gian điều trị $T$ (ngày)</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-m2"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MODULE 3 - CHUYỂN ĐỔI PHÁC ĐỒ TƯƠNG ĐƯƠNG -->
+    <section id="tab5" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab5">
+      <div class="section-head">
+        <h2>5. Module 3: Chuyển đổi Phác đồ Tương đương</h2>
+        <div class="section-sub">Giải phương trình bậc 2 xác định phân liều $d_2$ mới nhằm bảo toàn $\text{BED}_{\text{bướu}}$ và đánh giá chéo an toàn mô lành muộn</div>
+      </div>
+
+      <div class="formula-box">
+        $$n_2 \cdot d_2 \left(1 + \frac{d_2}{\alpha/\beta}\right) = \text{BED}_{\text{mục tiêu}} \iff \frac{n_2}{\alpha/\beta} d_2^2 + n_2 d_2 - \text{BED}_{\text{mục tiêu}} = 0 \implies d_2 = \frac{-(\alpha/\beta) + \sqrt{(\alpha/\beta)^2 + 4(\alpha/\beta)\frac{\text{BED}_{\text{mục tiêu}}}{n_2}}}{2}$$
+        <div class="formula-caption">Chỉ nhận nghiệm dương $d_2 &gt; 0$. Sau khi tìm $d_2$, thuật toán tự động tính $\text{BED}_3$ của mô lành muộn và tổng thời gian điều trị $T_2$ theo số suất chiếu/ngày.</div>
+      </div>
+
+      <div class="two-col-tool">
+        <div class="control-panel">
+          <h3>Phác đồ Gốc (1) &amp; Kế hoạch Chuyển đổi (2)</h3>
+          <div class="field-group">
+            <label class="field-label" for="m3-d1">Liều/suất gốc $d_1$ (Gy)</label>
+            <input type="number" id="m3-d1" min="0.5" max="10" step="0.05" value="2.0" oninput="calcModule3()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m3-n1">Số suất gốc $n_1$ (fx)</label>
+            <input type="number" id="m3-n1" min="1" max="120" step="1" value="35" oninput="calcModule3()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m3-n2">Số suất mới dự kiến $n_2$ (fx)</label>
+            <input type="number" id="m3-n2" min="1" max="120" step="1" value="68" oninput="calcModule3()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m3-fxday">Tần suất chiếu mới (suất/ngày, 5 ngày/tuần)</label>
+            <select id="m3-fxday" onchange="calcModule3()">
+              <option value="1">1 suất/ngày (Phác đồ thường quy)</option>
+              <option value="2" selected>2 suất/ngày (Siêu phân đoạn HFX)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m3-abt">&alpha;/&beta; Bướu (Gy) / &alpha;/&beta; Mô muộn (Gy)</label>
+            <div class="input-pair" style="grid-template-columns: 1fr 1fr;">
+              <input type="number" id="m3-abt" min="1" max="25" step="0.5" value="10" oninput="calcModule3()">
+              <input type="number" id="m3-abl" min="1" max="10" step="0.5" value="3" oninput="calcModule3()">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <div class="figure-label">Phân liều mới tìm được $d_2$</div>
+              <div class="figure-value" id="m3-out-d2">1.11 Gy</div>
+              <div class="figure-delta" id="m3-out-D2">Tổng liều mới D2 = 75.59 Gy</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">BED Bướu (Tương đương)</div>
+              <div class="figure-value" id="m3-out-bedt">84.00 Gy</div>
+              <div class="figure-delta ok">Khớp chính xác mục tiêu gốc</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">BED Mô muộn (&alpha;/&beta; = <span id="m3-lbl-abl">3</span>)</div>
+              <div class="figure-value" id="m3-out-bedl2">103.61 Gy</div>
+              <div class="figure-delta ok" id="m3-out-safety">Gốc: 116.67 Gy (-11.2% độc tính)</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">Thời gian điều trị ước tính $T_2$</div>
+              <div class="figure-value" id="m3-out-T2">46 ngày</div>
+              <div class="figure-delta" id="m3-out-T2-note">Khoảng 6.6 tuần (2 suất/ngày)</div>
+            </div>
+          </div>
+
+          <div class="callout ok" id="m3-verdict">
+            <strong>Đánh giá an toàn sinh học:</strong> Khi chuyển sang 68 suất (2 suất/ngày) với $d_2 = 1.11\text{ Gy}$, hiệu quả diệt bướu được giữ nguyên ($\text{BED}_{10} = 84.00\text{ Gy}_{10}$) trong khi liều sinh học mô lành muộn giảm từ $116.67\text{ Gy}_3$ xuống $103.61\text{ Gy}_3$.
+          </div>
+
+          <div class="figure-card">
+            <div class="figure-label">Chi tiết Giải Phương trình Bậc 2</div>
+            <div id="m3-steps" style="font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.6;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: MODULE 4 - CA LÂM SÀNG SỬA SAI LIỀU -->
+    <section id="tab6" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab6">
+      <div class="section-head">
+        <h2>6. Module 4: Ca Lâm sàng Sửa Sai Liều (Dose Error Correction)</h2>
+        <div class="section-sub">Quy trình hiệu chỉnh 3 bước khi xảy ra sai sót phân liều ở một số suất chiếu (Mô phỏng ca lâm sàng RTOG 9003 HFX)</div>
+      </div>
+
+      <div class="two-col-tool">
+        <div class="control-panel">
+          <h3>Thông số Sự cố Phân liều</h3>
+          <div class="field-group">
+            <label class="field-label" for="m4-nplan">Tổng số suất kế hoạch $n_{\text{plan}}$ (fx)</label>
+            <input type="number" id="m4-nplan" min="10" max="100" step="1" value="68" oninput="calcModule4()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m4-dplan">Liều kế hoạch mỗi suất $d_{\text{plan}}$ (Gy)</label>
+            <input type="number" id="m4-dplan" min="0.5" max="5" step="0.05" value="1.2" oninput="calcModule4()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m4-nok">Giai đoạn 1 — Số suất chiếu ĐÚNG $n_{\text{đúng}}$</label>
+            <input type="number" id="m4-nok" min="0" max="90" step="1" value="15" oninput="calcModule4()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m4-nerr">Giai đoạn 2 — Số suất chiếu NHẦM $n_{\text{sai}}$</label>
+            <input type="number" id="m4-nerr" min="1" max="30" step="1" value="4" oninput="calcModule4()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m4-derr">Liều đã chiếu nhầm $d_{\text{sai}}$ (Gy/suất)</label>
+            <input type="number" id="m4-derr" min="0.1" max="8" step="0.05" value="1.75" oninput="calcModule4()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m4-ab">Hệ số &alpha;/&beta; tối ưu hiệu chỉnh (Gy)</label>
+            <select id="m4-ab" onchange="calcModule4()">
+              <option value="10" selected>&alpha;/&beta; = 10 Gy (Bảo toàn hiệu quả diệt u)</option>
+              <option value="3">&alpha;/&beta; = 3 Gy (Ưu tiên bảo toàn mô lành muộn)</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="loadM4Preset('rtog')">Ca chuẩn RTOG 9003 (15 đúng, 4 sai 1.75 Gy)</button>
+            <button class="btn-secondary" onclick="loadM4Preset('over')">Ca quá liều sớm (2 đúng 4.0 Gy / 35 fx)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <div class="figure-label"><span class="step-badge">Bước 1</span> BED Đã nhận</div>
+              <div class="figure-value" id="m4-out-beddone">28.39 Gy</div>
+              <div class="figure-delta" id="m4-out-done-detail">15 suất đúng + 4 suất sai</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label"><span class="step-badge">Bước 2</span> BED Còn thiếu</div>
+              <div class="figure-value" id="m4-out-bedrem">63.01 Gy</div>
+              <div class="figure-delta" id="m4-out-nrem">Cho 49 suất thực tế còn lại</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label"><span class="step-badge">Bước 3</span> Liều hiệu chỉnh $d_{\text{bù}}$</div>
+              <div class="figure-value" id="m4-out-dcomp">1.15 Gy</div>
+              <div class="figure-delta ok" id="m4-out-safety">BED3 thực tế: 114.40 / 114.24 Gy</div>
+            </div>
+          </div>
+
+          <div class="callout" id="m4-alert-box"></div>
+
+          <div class="figure-card">
+            <div class="figure-label">Timeline 3 Giai đoạn Phân liều Trực quan</div>
+            <div class="timeline-legend">
+              <span class="legend-item"><span class="swatch ok"></span> Giai đoạn 1: Suất đúng (Xanh)</span>
+              <span class="legend-item"><span class="swatch err"></span> Giai đoạn 2: Suất sai liều (Đỏ)</span>
+              <span class="legend-item"><span class="swatch comp"></span> Giai đoạn 3: Suất bù hiệu chỉnh (Lam)</span>
+            </div>
+            <div class="fx-timeline" id="m4-timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: BẰNG CHỨNG LÂM SÀNG -->
+    <section id="tab7" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab7">
+      <div class="section-head">
+        <h2>7. Bằng chứng Lâm sàng Kinh điển</h2>
+        <div class="section-sub">Tổng hợp kết quả thử nghiệm ngẫu nhiên Pha III RTOG 9003, Phân tích gộp MARCH và Tổng quan hệ thống Cochrane</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nghiên cứu / Nguồn</th>
+              <th>Thiết kế &amp; Quy mô</th>
+              <th>Phác đồ so sánh</th>
+              <th>Kết quả Kiểm soát tại chỗ &amp; Sống còn</th>
+              <th>Độc tính mô lành</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>RTOG 9003</strong><br><span class="tag-stamp">Fu 2000 · Beitler 2014</span></td>
+              <td>Thử nghiệm Pha III ngẫu nhiên 4 nhánh, N = 1.073 bệnh nhân HNSCC giai đoạn III–IV</td>
+              <td>HFX: 81.6 Gy / 68 fx (1.2 Gy × 2 lần/ngày, 7 tuần) vs Chuẩn: 70 Gy / 35 fx</td>
+              <td>Kiểm soát tại chỗ – vùng (LRC) tăng <strong>+8%</strong> tại mốc 2 năm (54.4% vs 46.0%, p = 0.045) và duy trì lợi thế ở theo dõi dài hạn 5 năm.</td>
+              <td>Phản ứng sớm (viêm niêm mạc độ 3+) tăng tạm thời; độc tính muộn độ 3+ tương đương nếu khoảng nghỉ &ge; 6 giờ.</td>
+            </tr>
+            <tr>
+              <td><strong>EORTC 22791</strong><br><span class="tag-stamp">Horiot 1992</span></td>
+              <td>Thử nghiệm Pha III đa trung tâm, ung thư hầu họng (oropharyngeal carcinoma)</td>
+              <td>HFX: 80.5 Gy / 70 fx (1.15 Gy × 2 lần/ngày) vs Chuẩn: 70 Gy / 35 fx</td>
+              <td>Kiểm soát tại chỗ tăng vượt trội <strong>+19%</strong> (59% vs 40%, p = 0.02), có xu hướng cải thiện sống còn toàn bộ.</td>
+              <td>Không làm gia tăng biến chứng mô lành phản ứng muộn.</td>
+            </tr>
+            <tr>
+              <td><strong>MARCH Meta-analysis</strong><br><span class="tag-stamp">Bourhis 2006 · Lacas 2017</span></td>
+              <td>Phân tích gộp dữ liệu từng bệnh nhân (IPD), 15 thử nghiệm (6.515 BN) và cập nhật 33 thử nghiệm (11.423 BN)</td>
+              <td>Thay đổi phân liều (HFX, gia tốc) vs Xạ trị chuẩn (CF) trong HNSCC</td>
+              <td>Cải thiện sống còn toàn bộ (OS) tuyệt đối <strong>+3.4%</strong> ở 5 năm cho toàn nhóm; riêng nhánh <strong>Hyperfractionation đạt +8.2%</strong> ở 5 năm.</td>
+              <td>HFX chứng minh lợi thế tỷ số điều trị rõ ràng nhất trong các nhánh phân liều biến đổi.</td>
+            </tr>
+            <tr>
+              <td><strong>Cochrane Review</strong><br><span class="tag-stamp">Baujat et al. 2010</span></td>
+              <td>Tổng quan hệ thống Cochrane Database (CD002026) dựa trên IPD</td>
+              <td>Hyperfractionated vs Accelerated (giảm liều / không giảm liều) vs Chuẩn</td>
+              <td>Khẳng định xạ trị biến đổi phân liều cải thiện OS ở HNSCC không di căn xa; <strong>HFX mang lại lợi ích sống còn cao nhất</strong> (HR = 0.78).</td>
+              <td>Khuyến cáo cần lưu ý giới hạn liều cộng dồn và khoảng cách giữa 2 suất chiếu trong ngày.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn prose-col">
+        <strong>Giới hạn mô hình &amp; Khuyến cáo thực hành:</strong> Mô hình LQ chuẩn có thể phóng đại tổn thương ở liều rất cao (&gt; 8–10 Gy/suất như SBRT/SRS) và chưa mô tả hiện tượng tăng nhạy xạ liều cực thấp (HRS &lt; 0.5 Gy). Ngoài ra, giả định sửa chữa hoàn toàn 100% giữa hai suất chiếu chỉ đúng khi khoảng thời gian nghỉ $\Delta T \ge 6\text{–}8\text{ giờ}$. Trong thực hành lâm sàng hiện đại (IMRT/VMAT, hóa xạ trị đồng thời), chỉ số BED là công cụ định hướng sinh học bức xạ, cần phối hợp với phân bố liều 3D (DVH) và thể tích cơ quan nguy cấp (OAR).
+      </div>
+    </section>
+
+    <!-- TAB 8: THÀNH VIÊN NHÓM 5 & GVHD -->
+    <section id="tab8" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab8">
+      <div class="section-head">
+        <h2>8. Thông tin Nhóm thực hiện &amp; Giảng viên hướng dẫn</h2>
+        <div class="section-sub">Nhóm 5 — Chuyên đề Vật lý Y khoa · Khoa Vật lý – Vật lý Kỹ thuật, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM</div>
+      </div>
+
+      <div class="two-col-even">
+        <div class="figure-card">
+          <h3>Đơn vị &amp; Giảng viên Hướng dẫn</h3>
+          <p><strong>Trường:</strong> Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Thành phố Hồ Chí Minh (VNU-HCMUS).</p>
+          <p><strong>Khoa / Bộ môn:</strong> Khoa Vật lý – Vật lý Kỹ thuật (Bộ môn Vật lý Hạt nhân – Kỹ thuật Hạt nhân / Vật lý Y khoa).</p>
+          <p><strong>Đề tài:</strong> <em>Hyperfractionation (Phân liều siêu phân đoạn) trong xạ trị: Cơ sở sinh học bức xạ và bằng chứng lâm sàng.</em></p>
+          <p><strong>Giảng viên hướng dẫn:</strong> Giảng viên phụ trách chuyên đề Vật lý Y khoa – Khoa Vật lý – Vật lý Kỹ thuật (cập nhật họ tên và học hàm/học vị giảng viên khi in báo cáo chính thức).</p>
+        </div>
+
+        <div class="figure-card">
+          <h3>Danh sách Thành viên Nhóm 5</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Vai trò trong Nhóm 5</th>
+                  <th>Phân công Chuyên môn</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">1</td>
+                  <td><strong>Nhóm trưởng Nhóm 5</strong></td>
+                  <td>Tổng hợp đề tài, Mô hình LQ, Quy tắc 5Rs và Biên soạn Báo cáo chuẩn Khóa luận</td>
+                </tr>
+                <tr>
+                  <td class="num">2</td>
+                  <td><strong>Thành viên 2</strong></td>
+                  <td>Xây dựng thuật toán BED/EQD2 không tái sinh &amp; đối chiếu RTOG 9003</td>
+                </tr>
+                <tr>
+                  <td class="num">3</td>
+                  <td><strong>Thành viên 3</strong></td>
+                  <td>Mô hình hóa BED có tái tăng sinh ($T_k, K$), hiệu chỉnh thời gian điều trị</td>
+                </tr>
+                <tr>
+                  <td class="num">4</td>
+                  <td><strong>Thành viên 4</strong></td>
+                  <td>Giải thuật chuyển đổi phác đồ bậc 2 &amp; Quy trình 3 bước xử lý sai sót phân liều</td>
+                </tr>
+                <tr>
+                  <td class="num">5</td>
+                  <td><strong>Thành viên 5</strong></td>
+                  <td>Tổng hợp bằng chứng lâm sàng (RTOG 9003, MARCH, Cochrane) &amp; Trình bày</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="formula-caption">Ghi chú: Danh sách thành viên và dữ liệu các Module tính toán được lưu tự động trên phiên làm việc thông qua Notebook App State.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>Tài liệu Tham khảo Chính</h3>
+      </div>
+      <div class="figure-card prose-col">
+        <ul>
+          <li>Joiner MC, van der Kogel AJ (eds.). <em>Basic Clinical Radiobiology</em>, 5th Edition. CRC Press / Taylor &amp; Francis, 2018.</li>
+          <li>Hall EJ, Giaccia AJ. <em>Radiobiology for the Radiologist</em>, 8th Edition. Wolters Kluwer / Lippincott Williams &amp; Wilkins, 2018.</li>
+          <li>Fu KK, Pajak TF, Trotti A, et al. RTOG 9003 Phase III Study. <em>Int J Radiat Oncol Biol Phys</em> 2000;48(1):7–16 &amp; Beitler JJ et al., 2014;89(1):13–20.</li>
+          <li>Bourhis J, Overgaard J, Audry H, et al. (MARCH Collaborative Group). <em>The Lancet</em> 2006;368(9538):843–854 &amp; Lacas B et al., <em>Lancet Oncol</em> 2017;18(9):1221–1237.</li>
+          <li>Baujat B, Bourhis J, Blanchard P, et al. Cochrane Database of Systematic Reviews 2010, Issue 12, Art. No.: CD002026.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>Nhóm 5 · Khoa Vật lý – Vật lý Kỹ thuật · Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM</span>
+    <span>Mô phỏng học thuật Sinh học Bức xạ — Không thay thế quyết định lập kế hoạch xạ trị lâm sàng</span>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    let currentTab = 'tab1';
+    let chartM1 = null;
+    let chartM2 = null;
+
+    function getEl(id) {
+      return document.getElementById(id);
+    }
+
+    function getCssToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function setTxt(id, text) {
+      const el = getEl(id);
+      if (el) el.textContent = text;
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach((p) => {
+        p.classList.toggle('active', p.id === tabId);
+      });
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach((b) => {
+        b.setAttribute('aria-selected', b.id === `nav-${tabId}` ? 'true' : 'false');
+      });
+      if (tabId === 'tab3' && chartM1) chartM1.resize();
+      if (tabId === 'tab4' && chartM2) chartM2.resize();
+      persistState();
+    }
+
+    /* ---------- MODULE 1: BED & EQD2 KHONG TAI SINH ---------- */
+    function m1SyncDFromRange(val) {
+      const n = getEl('m1-d-num');
+      if (n) n.value = val;
+      calcModule1();
+    }
+    function m1SyncDFromNum(val) {
+      const r = getEl('m1-d-range');
+      if (r) r.value = Math.min(4.0, Math.max(0.8, parseFloat(val) || 1.2));
+      calcModule1();
+    }
+    function m1SyncNFromRange(val) {
+      const n = getEl('m1-n-num');
+      if (n) n.value = val;
+      calcModule1();
+    }
+    function m1SyncNFromNum(val) {
+      const r = getEl('m1-n-range');
+      if (r) r.value = Math.min(85, Math.max(10, parseInt(val, 10) || 68));
+      calcModule1();
+    }
+
+    function loadM1Preset(type) {
+      const dNum = getEl('m1-d-num');
+      const dRng = getEl('m1-d-range');
+      const nNum = getEl('m1-n-num');
+      const nRng = getEl('m1-n-range');
+      if (!dNum || !nNum) return;
+      if (type === 'hfx') {
+        dNum.value = 1.2; dRng.value = 1.2;
+        nNum.value = 68; nRng.value = 68;
+      } else if (type === 'eortc') {
+        dNum.value = 1.15; dRng.value = 1.15;
+        nNum.value = 70; nRng.value = 70;
+      } else if (type === 'chart') {
+        dNum.value = 1.5; dRng.value = 1.5;
+        nNum.value = 36; nRng.value = 36;
+      }
+      calcModule1();
+    }
+
+    function calcModule1() {
+      const d = Math.max(0.1, parseFloat(getEl('m1-d-num')?.value) || 1.2);
+      const n = Math.max(1, parseInt(getEl('m1-n-num')?.value, 10) || 68);
+      const abt = Math.max(0.5, parseFloat(getEl('m1-ab-tumor')?.value) || 10);
+      const abl = Math.max(0.5, parseFloat(getEl('m1-ab-late')?.value) || 3);
+
+      const D = n * d;
+      const bedT = D * (1 + d / abt);
+      const eqd2T = D * (d + abt) / (2 + abt);
+      const bedL = D * (1 + d / abl);
+      const eqd2L = D * (d + abl) / (2 + abl);
+
+      // Reference RTOG 9003 Standard: 70 Gy / 35 fx (d = 2 Gy)
+      const refD = 70;
+      const refBedT = refD * (1 + 2 / abt);
+      const refEqd2T = 70;
+      const refBedL = refD * (1 + 2 / abl);
+      const refEqd2L = 70;
+
+      setTxt('m1-lbl-abt', abt.toFixed(1).replace('.0', ''));
+      setTxt('m1-lbl-abl', abl.toFixed(1).replace('.0', ''));
+      setTxt('m1-out-D', `${D.toFixed(1)} Gy`);
+      const dDiff = D - refD;
+      setTxt('m1-out-D-diff', `${dDiff >= 0 ? '+' : ''}${dDiff.toFixed(1)} Gy so với Chuẩn 70 Gy`);
+
+      setTxt('m1-out-bedt', `${bedT.toFixed(2)} Gy`);
+      const btPct = ((bedT - refBedT) / refBedT) * 100;
+      const btEl = getEl('m1-out-bedt-diff');
+      if (btEl) {
+        btEl.textContent = `${btPct >= 0 ? '+' : ''}${btPct.toFixed(1)}% so với Chuẩn (${refBedT.toFixed(2)} Gy)`;
+        btEl.className = `figure-delta ${btPct >= 0 ? 'ok' : 'err'}`;
+      }
+
+      setTxt('m1-out-eqd2t', `${eqd2T.toFixed(2)} Gy`);
+      setTxt('m1-out-eqd2t-diff', `Chuẩn: ${refEqd2T.toFixed(2)} Gy`);
+
+      setTxt('m1-out-bedl', `${bedL.toFixed(2)} Gy`);
+      const blPct = ((bedL - refBedL) / refBedL) * 100;
+      const blEl = getEl('m1-out-bedl-diff');
+      if (blEl) {
+        blEl.textContent = `${blPct >= 0 ? '+' : ''}${blPct.toFixed(1)}% so với Chuẩn (${refBedL.toFixed(2)} Gy)`;
+        blEl.className = `figure-delta ${blPct <= 0 ? 'ok' : 'err'}`;
+      }
+
+      updateChartM1([refBedT, refEqd2T, refBedL, refEqd2L], [bedT, eqd2T, bedL, eqd2L]);
+      persistState();
+    }
+
+    function updateChartM1(refArr, customArr) {
+      const canvas = getEl('chart-m1');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const labels = [`BED Bướu`, `EQD2 Bướu`, `BED Mô muộn`, `EQD2 Mô muộn`];
+      if (!chartM1) {
+        chartM1 = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: `RTOG 9003 Chuẩn (70Gy/35fx)`, data: refArr, backgroundColor: getCssToken('--data-2', '') },
+              { label: `Phác đồ HFX / Tùy chỉnh`, data: customArr, backgroundColor: getCssToken('--data-1', '') }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+            scales: {
+              y: { beginAtZero: true, title: { display: true, text: `Liều sinh học (Gy)` } }
+            }
+          }
+        });
+      } else {
+        chartM1.data.datasets[0].data = refArr;
+        chartM1.data.datasets[1].data = customArr;
+        chartM1.update();
+      }
+    }
+
+    /* ---------- MODULE 2: BED CO TAI SINH ---------- */
+    function m2SyncTFromRange(val) {
+      const n = getEl('m2-T-num');
+      if (n) n.value = val;
+      calcModule2();
+    }
+    function m2SyncTFromNum(val) {
+      const r = getEl('m2-T-range');
+      if (r) r.value = Math.min(80, Math.max(10, parseInt(val, 10) || 46));
+      calcModule2();
+    }
+    function simulateDelay5Days() {
+      const tNum = getEl('m2-T-num');
+      const tRng = getEl('m2-T-range');
+      if (!tNum) return;
+      const nextT = (parseInt(tNum.value, 10) || 46) + 5;
+      tNum.value = nextT;
+      if (tRng) tRng.value = Math.min(80, nextT);
+      calcModule2();
+    }
+    function resetModule2() {
+      const tNum = getEl('m2-T-num');
+      const tRng = getEl('m2-T-range');
+      if (tNum) tNum.value = 46;
+      if (tRng) tRng.value = 46;
+      calcModule2();
+    }
+
+    function calcModule2() {
+      const d = Math.max(0.1, parseFloat(getEl('m2-d')?.value) || 1.2);
+      const n = Math.max(1, parseInt(getEl('m2-n')?.value, 10) || 68);
+      const ab = Math.max(0.5, parseFloat(getEl('m2-ab')?.value) || 10);
+      const T = Math.max(1, parseInt(getEl('m2-T-num')?.value, 10) || 46);
+      const Tk = Math.max(0, parseFloat(getEl('m2-Tk')?.value) || 28);
+      const K = Math.max(0, parseFloat(getEl('m2-K')?.value) || 0.7);
+
+      const D = n * d;
+      const bedRaw = D * (1 + d / ab);
+      const repopDays = T > Tk ? (T - Tk) : 0;
+      const loss = K * repopDays;
+      const bedNet = Math.max(0, bedRaw - loss);
+      const eqd2Net = bedNet / (1 + 2 / ab);
+
+      setTxt('m2-out-D', D.toFixed(1));
+      setTxt('m2-out-raw', `${bedRaw.toFixed(2)} Gy`);
+      setTxt('m2-out-loss', `-${loss.toFixed(2)} Gy`);
+      setTxt('m2-out-loss-note', T > Tk ? `T - Tk = ${repopDays} ngày > 0` : `Chưa vượt ngưỡng Tk (${Tk} ngày)`);
+      setTxt('m2-out-net', `${bedNet.toFixed(2)} Gy`);
+      setTxt('m2-out-eqd2', `EQD2 thực = ${eqd2Net.toFixed(2)} Gy`);
+
+      const days = [];
+      const bedSeries = [];
+      const maxT = Math.max(65, T + 5);
+      for (let day = 0; day <= maxT; day += 2) {
+        days.push(day);
+        const l = day > Tk ? K * (day - Tk) : 0;
+        bedSeries.push(Math.max(0, Number((bedRaw - l).toFixed(2))));
+      }
+      updateChartM2(days, bedSeries, T, bedNet);
+      persistState();
+    }
+
+    function updateChartM2(days, bedSeries, currentT, currentNet) {
+      const canvas = getEl('chart-m2');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const pointRadii = days.map((x) => (Math.abs(x - currentT) <= 1 ? 6 : 2));
+      if (!chartM2) {
+        chartM2 = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: days.map((x) => `${x}d`),
+            datasets: [{
+              label: `BED Thực tế theo Thời gian T`,
+              data: bedSeries,
+              borderColor: getCssToken('--data-1', ''),
+              backgroundColor: getCssToken('--primary-area', ''),
+              fill: true,
+              tension: 0.1,
+              pointRadius: pointRadii,
+              pointBackgroundColor: getCssToken('--error', '')
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { title: { display: true, text: `Tổng thời gian điều trị T (ngày)` } },
+              y: { beginAtZero: false, title: { display: true, text: `BED Thực tế (Gy)` } }
+            }
+          }
+        });
+      } else {
+        chartM2.data.labels = days.map((x) => `${x}d`);
+        chartM2.data.datasets[0].data = bedSeries;
+        chartM2.data.datasets[0].pointRadius = pointRadii;
+        chartM2.update();
+      }
+    }
+
+    /* ---------- MODULE 3: CHUYEN DOI PHAC DO (BAC 2) ---------- */
+    function calcModule3() {
+      const d1 = Math.max(0.1, parseFloat(getEl('m3-d1')?.value) || 2.0);
+      const n1 = Math.max(1, parseInt(getEl('m3-n1')?.value, 10) || 35);
+      const n2 = Math.max(1, parseInt(getEl('m3-n2')?.value, 10) || 68);
+      const fxPerDay = parseInt(getEl('m3-fxday')?.value, 10) || 2;
+      const abt = Math.max(0.5, parseFloat(getEl('m3-abt')?.value) || 10);
+      const abl = Math.max(0.5, parseFloat(getEl('m3-abl')?.value) || 3);
+
+      const bedTarget = n1 * d1 * (1 + d1 / abt);
+      const bedLate1 = n1 * d1 * (1 + d1 / abl);
+
+      // Quadratic: (n2 / abt) * d2^2 + n2 * d2 - bedTarget = 0
+      const a = n2 / abt;
+      const b = n2;
+      const c = -bedTarget;
+      const disc = b * b - 4 * a * c;
+      const d2 = (-b + Math.sqrt(Math.max(0, disc))) / (2 * a);
+      const D2 = n2 * d2;
+      const bedLate2 = D2 * (1 + d2 / abl);
+
+      const treatmentDays = Math.ceil(n2 / fxPerDay);
+      const calendarDays = Math.ceil(treatmentDays * (7 / 5)) - 2;
+      const T2 = Math.max(1, calendarDays);
+
+      setTxt('m3-lbl-abl', abl.toFixed(1).replace('.0', ''));
+      setTxt('m3-out-d2', `${d2.toFixed(3)} Gy`);
+      setTxt('m3-out-D2', `Tổng liều mới D2 = ${D2.toFixed(2)} Gy`);
+      setTxt('m3-out-bedt', `${bedTarget.toFixed(2)} Gy`);
+      setTxt('m3-out-bedl2', `${bedLate2.toFixed(2)} Gy`);
+      setTxt('m3-out-T2', `${T2} ngày`);
+      setTxt('m3-out-T2-note', `Khoảng ${(T2 / 7).toFixed(1)} tuần (${fxPerDay} suất/ngày)`);
+
+      const latePct = ((bedLate2 - bedLate1) / bedLate1) * 100;
+      const safetyEl = getEl('m3-out-safety');
+      if (safetyEl) {
+        safetyEl.textContent = `Gốc: ${bedLate1.toFixed(2)} Gy (${latePct >= 0 ? '+' : ''}${latePct.toFixed(1)}%)`;
+        safetyEl.className = `figure-delta ${latePct <= 0 ? 'ok' : 'err'}`;
+      }
+
+      const verdict = getEl('m3-verdict');
+      if (verdict) {
+        verdict.className = `callout ${latePct <= 0 ? 'ok' : 'warn'}`;
+        verdict.innerHTML = latePct <= 0
+          ? `<strong>Đạt tiêu chuẩn bảo vệ mô lành:</strong> Phân liều mới $d_2 = ${d2.toFixed(3)}\\text{ Gy}$ bảo toàn $\\text{BED}_{\\text{bướu}} = ${bedTarget.toFixed(2)}\\text{ Gy}$, đồng thời giảm $\\text{BED}_{\\text{mô muộn}}$ từ ${bedLate1.toFixed(2)} xuống ${bedLate2.toFixed(2)} Gy (${latePct.toFixed(1)}%).`
+          : `<strong>Cảnh báo tăng nguy cơ mô lành muộn:</strong> Phân liều mới $d_2 = ${d2.toFixed(3)}\\text{ Gy}$ lớn hơn $d_1$, làm $\\text{BED}_{\\text{mô muộn}}$ tăng thêm +${latePct.toFixed(1)}% (${bedLate2.toFixed(2)} vs ${bedLate1.toFixed(2)} Gy).`;
+      }
+
+      const steps = getEl('m3-steps');
+      if (steps) {
+        steps.innerHTML =
+          `1) BED mục tiêu (bướu): ${n1} &times; ${d1} &times; (1 + ${d1}/${abt}) = ${bedTarget.toFixed(2)} Gy<br>` +
+          `2) Phương trình bậc 2: ${a.toFixed(3)}&middot;d<sub>2</sub><sup>2</sup> + ${b}&middot;d<sub>2</sub> &minus; ${bedTarget.toFixed(2)} = 0<br>` +
+          `3) Delta &Delta; = ${disc.toFixed(2)} &rarr; d<sub>2</sub> = ${d2.toFixed(4)} Gy &rarr; D<sub>2</sub> = ${D2.toFixed(2)} Gy`;
+      }
+      if (typeof renderMathInElement === 'function' && verdict) {
+        renderMathInElement(verdict, { delimiters: [{ left: '$', right: '$', display: false }] });
+      }
+      persistState();
+    }
+<!-- === GIAO DIỆN HTML MODULE 4 (ĐÃ CHUẨN HÓA & ĐỘNG HÓA) === -->
+<div class="tab-content" id="tab-mod4">
+    <h2 class="section-title">Module 4: Ca Lâm Sàng Sửa Sai Phân Liều (Hiệu Chỉnh 3 Bước)</h2>
+    <p>Thuật toán tự động giải phương trình bậc hai bảo toàn $\text{BED}_{\text{bướu}}$ và đánh giá mức chênh lệch $\text{BED}_{\text{mô lành}}$ cuối cùng.</p>
+
+    <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; background: #f8fafc; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+        <div class="form-group">
+            <label style="font-weight:bold; color:#1a365d;">Suất đúng n1 (suất):</label>
+            <input type="number" id="m4_n1" value="15">
+        </div>
+        <div class="form-group">
+            <label style="font-weight:bold; color:#1a365d;">Liều đúng d1 (Gy):</label>
+            <input type="number" id="m4_d1" value="1.2" step="0.05">
+        </div>
+        <div class="form-group">
+            <label style="font-weight:bold; color:#1a365d;">Suất nhầm n2 (suất):</label>
+            <input type="number" id="m4_n2" value="4">
+        </div>
+        <div class="form-group">
+            <label style="font-weight:bold; color:#1a365d;">Liều nhầm d2 (Gy):</label>
+            <input type="number" id="m4_d2" value="1.75" step="0.05">
+        </div>
+        <div class="form-group">
+            <label style="font-weight:bold; color:#1a365d;">Số suất còn lại n_còn:</label>
+            <input type="number" id="m4_nrem" value="49">
+        </div>
+        <div class="form-group">
+            <label style="font-weight:bold; color:#1a365d;">&alpha;/&beta; Mô bướu (Gy):</label>
+            <input type="number" id="m4_ab_t" value="10">
+        </div>
+        <div class="form-group">
+            <label style="font-weight:bold; color:#1a365d;">&alpha;/&beta; Mô lành (Gy):</label>
+            <input type="number" id="m4_ab_n" value="3">
+        </div>
+    </div>
+
+    <button class="btn-action" onclick="calcModule4()" style="background:#2563eb; color:white; border:none; padding:10px 20px; font-size:12pt; font-weight:bold; border-radius:6px; cursor:pointer;">Tính Bù Liều Hiệu Chỉnh</button>
+
+    <div id="m4_result" class="result-box" style="display:none; margin-top: 15px; padding: 15px; background: #eff6ff; border-left: 5px solid #2563eb; border-radius: 6px;"></div>
+
+    <h3 class="sub-title" style="margin-top:20px; color:#2563eb;">Sơ Đồ Timeline Lịch Chiếu 3 Giai Đoạn</h3>
+    <p style="font-size:11pt;"><span style="color:#16a34a; font-weight:bold;">■ Xanh lá:</span> Suất đúng | <span style="color:#dc2626; font-weight:bold;">■ Đỏ:</span> Suất nhầm | <span style="color:#2563eb; font-weight:bold;">■ Xanh dương:</span> Suất bù hiệu chỉnh</p>
+    <div id="timeline" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; padding: 10px; background: #f1f5f9; border-radius: 6px; max-height: 200px; overflow-y: auto;"></div>
+</div>
+
+<!-- === XỬ LÝ JAVASCRIPT MODULE 4 TỰ ĐỘNG KHÔNG HARDCODE === -->
+<script>
+function calcModule4() {
+    let n1 = parseFloat(document.getElementById('m4_n1').value);
+    let d1 = parseFloat(document.getElementById('m4_d1').value);
+    let n2 = parseFloat(document.getElementById('m4_n2').value);
+    let d2 = parseFloat(document.getElementById('m4_d2').value);
+    let n_rem = parseFloat(document.getElementById('m4_nrem').value);
+    let ab_t = parseFloat(document.getElementById('m4_ab_t').value);
+    let ab_n = parseFloat(document.getElementById('m4_ab_n').value);
+
+    // 1. Tính toán BED kế hoạch mục tiêu (Tự động theo thông số nhập vào)
+    let n_plan = n1 + n2 + n_rem; // Tổng số suất kế hoạch
+    let D_plan = n_plan * d1; // Tổng liều kế hoạch
+    let bed_target_tumor = D_plan * (1 + d1 / ab_t); // BED bướu đích
+    let bed_target_normal = D_plan * (1 + d1 / ab_n); // BED mô lành đích
+
+    // 2. Bước 1: Tính BED bướu thực tế đã nhận (Giai đoạn 1 + 2)
+    let bed_p1_t = n1 * d1 * (1 + d1 / ab_t);
+    let bed_p2_t = n2 * d2 * (1 + d2 / ab_t);
+    let bed_rx_t = bed_p1_t + bed_p2_t;
+
+    // 3. Bước 2: Tính BED bướu còn thiếu
+    let bed_missing_t = bed_target_tumor - bed_rx_t;
+
+    // 4. Bước 3: Giải phương trình bậc hai tìm liều bù d_new cho các suất còn lại
+    // Phương trình: (n_rem / ab_t) * d_new^2 + n_rem * d_new - bed_missing_t = 0
+    let A = n_rem / ab_t;
+    let B = n_rem;
+    let C = -bed_missing_t;
+
+    let delta = B * B - 4 * A * C;
+    let d_new = (-B + Math.sqrt(delta)) / (2 * A);
+
+    // 5. Kiểm tra tác động lên Mô lành muộn (BED normal)
+    let bed_p1_n = n1 * d1 * (1 + d1 / ab_n);
+    let bed_p2_n = n2 * d2 * (1 + d2 / ab_n);
+    let bed_p3_n = n_rem * d_new * (1 + d_new / ab_n);
+    let bed_total_normal = bed_p1_n + bed_p2_n + bed_p3_n;
+    let diff_normal = bed_total_normal - bed_target_normal;
+
+    // Xuất kết quả hiển thị trên trang web
+    let resBox = document.getElementById('m4_result');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `
+        <h4 style="color:#1a365d; margin-bottom:8px;">KẾT QUẢ MÔ PHỎNG XỬ LÝ CA LÂM SÀNG MODULE 4:</h4>
+        • <b>BED Bướu kế hoạch mục tiêu:</b> ${bed_target_tumor.toFixed(3)} Gy<sub>${ab_t}</sub> (Tổng kế hoạch: ${D_plan.toFixed(1)} Gy / ${n_plan} lần)<br>
+        • <b>BED Bướu đã nhận (15 suất đúng + 4 suất nhầm):</b> ${bed_rx_t.toFixed(3)} Gy<sub>${ab_t}</sub><br>
+        • <b>BED Bướu còn thiếu:</b> ${bed_missing_t.toFixed(3)} Gy<sub>${ab_t}</sub><br>
+        • <b style="color:#2563eb; font-size:13pt;">Liều hiệu chỉnh bù cho ${n_rem} suất còn lại (d<sub>mới</sub>): ${d_new.toFixed(3)} Gy/lần</b> 
+          <i>(Giảm nhẹ từ ${d1} Gy/lần để bù lại liều quá tải trước đó)</i><br><br>
+        <div style="background:white; padding:10px; border-radius:4px; border:1px solid #cbd5e1;">
+            <b>ĐÁNH GIÁ MÔ LÀNH MUỘN (&alpha;/&beta; = ${ab_n} Gy):</b><br>
+            • BED Mô lành kế hoạch: ${bed_target_normal.toFixed(2)} Gy<sub>${ab_n}</sub><br>
+            • BED Mô lành thực tế cuối cùng: <b>${bed_total_normal.toFixed(2)} Gy<sub>${ab_n}</sub></b> 
+              (Mức chênh lệch: <span style="color:${diff_normal > 0 ? '#d97706' : '#16a34a'}; font-weight:bold;">${diff_normal >= 0 ? '+' : ''}${diff_normal.toFixed(2)} Gy<sub>${ab_n}</sub></span>)
+        </div>
+    `;
+
+    // 6. Vẽ Timeline tô màu
+    let timeline = document.getElementById('timeline');
+    timeline.innerHTML = '';
+    for (let i = 1; i <= n1; i++) {
+        timeline.innerHTML += `<div style="width:26px; height:26px; background:#16a34a; color:white; display:flex; align-items:center; justify-content:center; font-size:8pt; font-weight:bold; border-radius:4px;" title="Suất ${i}: Đúng ${d1}Gy">${i}</div>`;
+    }
+    for (let i = 1; i <= n2; i++) {
+        let idx = n1 + i;
+        timeline.innerHTML += `<div style="width:26px; height:26px; background:#dc2626; color:white; display:flex; align-items:center; justify-content:center; font-size:8pt; font-weight:bold; border-radius:4px;" title="Suất ${idx}: Nhầm ${d2}Gy">${idx}</div>`;
+    }
+    for (let i = 1; i <= n_rem; i++) {
+        let idx = n1 + n2 + i;
+        timeline.innerHTML += `<div style="width:26px; height:26px; background:#2563eb; color:white; display:flex; align-items:center; justify-content:center; font-size:8pt; font-weight:bold; border-radius:4px;" title="Suất ${idx}: Bù ${d_new.toFixed(3)}Gy">${idx}</div>`;
+    }
+}
+</script>
+    /* ---------- MODULE 4: CA LAM SANG SUA SAI LIEU ---------- */
+    function loadM4Preset(kind) {
+      if (kind === 'rtog') {
+        getEl('m4-nplan').value = 68;
+        getEl('m4-dplan').value = 1.2;
+        getEl('m4-nok').value = 15;
+        getEl('m4-nerr').value = 4;
+        getEl('m4-derr').value = 1.75;
+        getEl('m4-ab').value = 10;
+      } else if (kind === 'over') {
+        getEl('m4-nplan').value = 35;
+        getEl('m4-dplan').value = 2.0;
+        getEl('m4-nok').value = 0;
+        getEl('m4-nerr').value = 2;
+        getEl('m4-derr').value = 4.0;
+        getEl('m4-ab').value = 3;
+      }
+      calcModule4();
+    }
+
+    function calcModule4() {
+      const nPlan = Math.max(2, parseInt(getEl('m4-nplan')?.value, 10) || 68);
+      const dPlan = Math.max(0.1, parseFloat(getEl('m4-dplan')?.value) || 1.2);
+      const nOk = Math.max(0, parseInt(getEl('m4-nok')?.value, 10) || 0);
+      const nErr = Math.max(0, parseInt(getEl('m4-nerr')?.value, 10) || 0);
+      const dErr = Math.max(0.1, parseFloat(getEl('m4-derr')?.value) || 1.75);
+      const ab = Math.max(1, parseFloat(getEl('m4-ab')?.value) || 10);
+
+      const nRem = nPlan - nOk - nErr;
+      const alertBox = getEl('m4-alert-box');
+      if (nRem <= 0) {
+        if (alertBox) {
+          alertBox.className = 'callout err';
+          alertBox.textContent = `Số suất đúng + suất sai (${nOk + nErr}) phải nhỏ hơn tổng số suất kế hoạch (${nPlan}) để còn suất bù.`;
+        }
+        return;
+      }
+
+      const bedTarget = nPlan * dPlan * (1 + dPlan / ab);
+      const bedOk = nOk * dPlan * (1 + dPlan / ab);
+      const bedErr = nErr * dErr * (1 + dErr / ab);
+      const bedDone = bedOk + bedErr;
+      const bedRem = bedTarget - bedDone;
+
+      setTxt('m4-out-beddone', `${bedDone.toFixed(2)} Gy`);
+      setTxt('m4-out-done-detail', `${nOk} suất (${dPlan} Gy) + ${nErr} suất (${dErr} Gy)`);
+      setTxt('m4-out-bedrem', `${bedRem.toFixed(2)} Gy`);
+      setTxt('m4-out-nrem', `Cho ${nRem} suất thực tế còn lại`);
+
+      let dComp = 0;
+      if (bedRem > 0) {
+        const a = nRem / ab;
+        const b = nRem;
+        const c = -bedRem;
+        dComp = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+      }
+
+      // Cross-check Late Tissue BED (alpha/beta = 3 Gy)
+      const abLate = 3;
+      const bed3Target = nPlan * dPlan * (1 + dPlan / abLate);
+      const bed3Actual = nOk * dPlan * (1 + dPlan / abLate) + nErr * dErr * (1 + dErr / abLate) + nRem * dComp * (1 + dComp / abLate);
+
+      setTxt('m4-out-dcomp', `${dComp.toFixed(3)} Gy`);
+      const safeEl = getEl('m4-out-safety');
+      if (safeEl) {
+        const diff3 = bed3Actual - bed3Target;
+        safeEl.textContent = `BED3 thực tế: ${bed3Actual.toFixed(2)} vs Mục tiêu ${bed3Target.toFixed(2)} Gy`;
+        safeEl.className = `figure-delta ${diff3 <= 0.5 ? 'ok' : 'err'}`;
+      }
+
+      if (alertBox) {
+        if (bedRem <= 0) {
+          alertBox.className = 'callout err';
+          alertBox.textContent = `Cảnh báo: BED đã nhận (${bedDone.toFixed(2)} Gy) đã vượt mục tiêu kế hoạch (${bedTarget.toFixed(2)} Gy)! Cần hội chẩn ngưng chiếu sớm.`;
+        } else {
+          alertBox.className = 'callout ok';
+          alertBox.innerHTML = `<strong>Khuyến cáo hiệu chỉnh:</strong> Trong ${nRem} suất còn lại, điều chỉnh liều xuống <strong>${dComp.toFixed(3)} Gy/suất</strong> (thay cho ${dPlan} Gy) để tổng BED<sub>${ab}</sub> đạt chính xác ${bedTarget.toFixed(2)} Gy.`;
+        }
+      }
+
+      renderM4Timeline(nOk, dPlan, nErr, dErr, nRem, dComp);
+      persistState();
+    }
+
+    function renderM4Timeline(nOk, dPlan, nErr, dErr, nRem, dComp) {
+      const container = getEl('m4-timeline');
+      if (!container) return;
+      let html = '';
+      for (let i = 1; i <= nOk; i++) {
+        html += `<div class="fx-cell ok" title="Suất #${i}: Đúng (${dPlan} Gy)">#${i}<small>${dPlan}</small></div>`;
+      }
+      for (let i = 1; i <= nErr; i++) {
+        const idx = nOk + i;
+        html += `<div class="fx-cell err" title="Suất #${idx}: Sai liều (${dErr} Gy)">#${idx}<small>${dErr}</small></div>`;
+      }
+      for (let i = 1; i <= nRem; i++) {
+        const idx = nOk + nErr + i;
+        html += `<div class="fx-cell comp" title="Suất #${idx}: Bù hiệu chỉnh (${dComp.toFixed(2)} Gy)">#${idx}<small>${dComp.toFixed(2)}</small></div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    /* ---------- PERSISTENCE & INIT ---------- */
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          currentTab,
+          m1: {
+            d: getEl('m1-d-num')?.value,
+            n: getEl('m1-n-num')?.value,
+            abt: getEl('m1-ab-tumor')?.value,
+            abl: getEl('m1-ab-late')?.value
+          },
+          m2: {
+            d: getEl('m2-d')?.value,
+            n: getEl('m2-n')?.value,
+            ab: getEl('m2-ab')?.value,
+            T: getEl('m2-T-num')?.value,
+            Tk: getEl('m2-Tk')?.value,
+            K: getEl('m2-K')?.value
+          },
+          m3: {
+            d1: getEl('m3-d1')?.value,
+            n1: getEl('m3-n1')?.value,
+            n2: getEl('m3-n2')?.value,
+            fxday: getEl('m3-fxday')?.value,
+            abt: getEl('m3-abt')?.value,
+            abl: getEl('m3-abl')?.value
+          },
+          m4: {
+            nplan: getEl('m4-nplan')?.value,
+            dplan: getEl('m4-dplan')?.value,
+            nok: getEl('m4-nok')?.value,
+            nerr: getEl('m4-nerr')?.value,
+            derr: getEl('m4-derr')?.value,
+            ab: getEl('m4-ab')?.value
+          }
+        });
+      } catch (e) { /* Ignore persistence errors in offline mode */ }
+    }
+
+    async function initApp() {
+      let restoredTab = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const st = await window.notebookAppApi.getAppState();
+          if (st) {
+            if (st.m1) {
+              if (getEl('m1-d-num')) { getEl('m1-d-num').value = st.m1.d; getEl('m1-d-range').value = st.m1.d; }
+              if (getEl('m1-n-num')) { getEl('m1-n-num').value = st.m1.n; getEl('m1-n-range').value = st.m1.n; }
+              if (getEl('m1-ab-tumor')) getEl('m1-ab-tumor').value = st.m1.abt;
+              if (getEl('m1-ab-late')) getEl('m1-ab-late').value = st.m1.abl;
+            }
+            if (st.m2) {
+              if (getEl('m2-d')) getEl('m2-d').value = st.m2.d;
+              if (getEl('m2-n')) getEl('m2-n').value = st.m2.n;
+              if (getEl('m2-ab')) getEl('m2-ab').value = st.m2.ab;
+              if (getEl('m2-T-num')) { getEl('m2-T-num').value = st.m2.T; getEl('m2-T-range').value = st.m2.T; }
+              if (getEl('m2-Tk')) getEl('m2-Tk').value = st.m2.Tk;
+              if (getEl('m2-K')) getEl('m2-K').value = st.m2.K;
+            }
+            if (st.m3) {
+              if (getEl('m3-d1')) getEl('m3-d1').value = st.m3.d1;
+              if (getEl('m3-n1')) getEl('m3-n1').value = st.m3.n1;
+              if (getEl('m3-n2')) getEl('m3-n2').value = st.m3.n2;
+              if (getEl('m3-fxday')) getEl('m3-fxday').value = st.m3.fxday;
+              if (getEl('m3-abt')) getEl('m3-abt').value = st.m3.abt;
+              if (getEl('m3-abl')) getEl('m3-abl').value = st.m3.abl;
+            }
+            if (st.m4) {
+              if (getEl('m4-nplan')) getEl('m4-nplan').value = st.m4.nplan;
+              if (getEl('m4-dplan')) getEl('m4-dplan').value = st.m4.dplan;
+              if (getEl('m4-nok')) getEl('m4-nok').value = st.m4.nok;
+              if (getEl('m4-nerr')) getEl('m4-nerr').value = st.m4.nerr;
+              if (getEl('m4-derr')) getEl('m4-derr').value = st.m4.derr;
+              if (getEl('m4-ab')) getEl('m4-ab').value = st.m4.ab;
+            }
+            if (st.currentTab) restoredTab = st.currentTab;
+          }
+        } catch (e) { /* Ignore */ }
+      }
+
+      calcModule1();
+      calcModule2();
+      calcModule3();
+      calcModule4();
+      if (restoredTab) switchTab(restoredTab);
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ]
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
