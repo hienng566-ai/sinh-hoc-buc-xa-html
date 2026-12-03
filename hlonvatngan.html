@@ -1663,48 +1663,49 @@
       persistState();
     }
 <!-- === GIAO DIỆN HTML MODULE 4 (ĐÃ CHUẨN HÓA & ĐỘNG HÓA) === -->
-<div class="tab-content" id="tab-mod4">
+<!-- TAB 6: MODULE 4 - CA LÂM SÀNG SỬA SAI LIỀU -->
+<div id="tab-mod4" class="tab-content">
     <h2 class="section-title">Module 4: Ca Lâm Sàng Sửa Sai Phân Liều (Hiệu Chỉnh 3 Bước)</h2>
-    <p>Thuật toán tự động giải phương trình bậc hai bảo toàn $\text{BED}_{\text{bướu}}$ và đánh giá mức chênh lệch $\text{BED}_{\text{mô lành}}$ cuối cùng.</p>
+    <p>Thuật toán tự động giải phương trình bậc hai bảo toàn BED bướu và đánh giá mức chênh lệch BED mô lành cuối cùng.</p>
 
-    <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; background: #f8fafc; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+    <div class="form-grid">
         <div class="form-group">
-            <label style="font-weight:bold; color:#1a365d;">Suất đúng n1 (suất):</label>
+            <label>Suất đúng n1 (suất):</label>
             <input type="number" id="m4_n1" value="15">
         </div>
         <div class="form-group">
-            <label style="font-weight:bold; color:#1a365d;">Liều đúng d1 (Gy):</label>
+            <label>Liều đúng d1 (Gy):</label>
             <input type="number" id="m4_d1" value="1.2" step="0.05">
         </div>
         <div class="form-group">
-            <label style="font-weight:bold; color:#1a365d;">Suất nhầm n2 (suất):</label>
+            <label>Suất nhầm n2 (suất):</label>
             <input type="number" id="m4_n2" value="4">
         </div>
         <div class="form-group">
-            <label style="font-weight:bold; color:#1a365d;">Liều nhầm d2 (Gy):</label>
+            <label>Liều nhầm d2 (Gy):</label>
             <input type="number" id="m4_d2" value="1.75" step="0.05">
         </div>
         <div class="form-group">
-            <label style="font-weight:bold; color:#1a365d;">Số suất còn lại n_còn:</label>
+            <label>Số suất còn lại n_còn:</label>
             <input type="number" id="m4_nrem" value="49">
         </div>
         <div class="form-group">
-            <label style="font-weight:bold; color:#1a365d;">&alpha;/&beta; Mô bướu (Gy):</label>
+            <label>&alpha;/&beta; Mô bướu (Gy):</label>
             <input type="number" id="m4_ab_t" value="10">
         </div>
         <div class="form-group">
-            <label style="font-weight:bold; color:#1a365d;">&alpha;/&beta; Mô lành (Gy):</label>
+            <label>&alpha;/&beta; Mô lành (Gy):</label>
             <input type="number" id="m4_ab_n" value="3">
         </div>
     </div>
 
-    <button class="btn-action" onclick="calcModule4()" style="background:#2563eb; color:white; border:none; padding:10px 20px; font-size:12pt; font-weight:bold; border-radius:6px; cursor:pointer;">Tính Bù Liều Hiệu Chỉnh</button>
+    <button class="btn-action" onclick="calcModule4()">Tính Bù Liều Hiệu Chỉnh</button>
 
-    <div id="m4_result" class="result-box" style="display:none; margin-top: 15px; padding: 15px; background: #eff6ff; border-left: 5px solid #2563eb; border-radius: 6px;"></div>
+    <div id="m4_result" class="result-box" style="display:none;"></div>
 
-    <h3 class="sub-title" style="margin-top:20px; color:#2563eb;">Sơ Đồ Timeline Lịch Chiếu 3 Giai Đoạn</h3>
-    <p style="font-size:11pt;"><span style="color:#16a34a; font-weight:bold;">■ Xanh lá:</span> Suất đúng | <span style="color:#dc2626; font-weight:bold;">■ Đỏ:</span> Suất nhầm | <span style="color:#2563eb; font-weight:bold;">■ Xanh dương:</span> Suất bù hiệu chỉnh</p>
-    <div id="timeline" style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; padding: 10px; background: #f1f5f9; border-radius: 6px; max-height: 200px; overflow-y: auto;"></div>
+    <h3 class="sub-title">Sơ Đồ Timeline Lịch Chiếu 3 Giai Đoạn</h3>
+    <p style="font-size:11pt;"><span style="color:var(--success-color, #16a34a); font-weight:bold;">■ Xanh lá:</span> Suất đúng | <span style="color:var(--danger-color, #dc2626); font-weight:bold;">■ Đỏ:</span> Suất nhầm | <span style="color:var(--accent-blue, #2563eb); font-weight:bold;">■ Xanh dương:</span> Suất bù hiệu chỉnh</p>
+    <div id="timeline" class="timeline-container"></div>
 </div>
 
 <!-- === XỬ LÝ JAVASCRIPT MODULE 4 TỰ ĐỘNG KHÔNG HARDCODE === -->
@@ -1802,70 +1803,77 @@ function calcModule4() {
       calcModule4();
     }
 
-    function calcModule4() {
-      const nPlan = Math.max(2, parseInt(getEl('m4-nplan')?.value, 10) || 68);
-      const dPlan = Math.max(0.1, parseFloat(getEl('m4-dplan')?.value) || 1.2);
-      const nOk = Math.max(0, parseInt(getEl('m4-nok')?.value, 10) || 0);
-      const nErr = Math.max(0, parseInt(getEl('m4-nerr')?.value, 10) || 0);
-      const dErr = Math.max(0.1, parseFloat(getEl('m4-derr')?.value) || 1.75);
-      const ab = Math.max(1, parseFloat(getEl('m4-ab')?.value) || 10);
+function calcModule4() {
+    let n1 = parseFloat(document.getElementById('m4_n1').value);
+    let d1 = parseFloat(document.getElementById('m4_d1').value);
+    let n2 = parseFloat(document.getElementById('m4_n2').value);
+    let d2 = parseFloat(document.getElementById('m4_d2').value);
+    let n_rem = parseFloat(document.getElementById('m4_nrem').value);
+    let ab_t = parseFloat(document.getElementById('m4_ab_t').value);
+    let ab_n = parseFloat(document.getElementById('m4_ab_n').value);
 
-      const nRem = nPlan - nOk - nErr;
-      const alertBox = getEl('m4-alert-box');
-      if (nRem <= 0) {
-        if (alertBox) {
-          alertBox.className = 'callout err';
-          alertBox.textContent = `Số suất đúng + suất sai (${nOk + nErr}) phải nhỏ hơn tổng số suất kế hoạch (${nPlan}) để còn suất bù.`;
-        }
-        return;
-      }
+    // 1. Tính toán BED kế hoạch mục tiêu tự động
+    let n_plan = n1 + n2 + n_rem; 
+    let D_plan = n_plan * d1; 
+    let bed_target_tumor = D_plan * (1 + d1 / ab_t); 
+    let bed_target_normal = D_plan * (1 + d1 / ab_n); 
 
-      const bedTarget = nPlan * dPlan * (1 + dPlan / ab);
-      const bedOk = nOk * dPlan * (1 + dPlan / ab);
-      const bedErr = nErr * dErr * (1 + dErr / ab);
-      const bedDone = bedOk + bedErr;
-      const bedRem = bedTarget - bedDone;
+    // 2. Bước 1: Tính BED bướu thực tế đã nhận (Giai đoạn 1 + 2)
+    let bed_p1_t = n1 * d1 * (1 + d1 / ab_t);
+    let bed_p2_t = n2 * d2 * (1 + d2 / ab_t);
+    let bed_rx_t = bed_p1_t + bed_p2_t;
 
-      setTxt('m4-out-beddone', `${bedDone.toFixed(2)} Gy`);
-      setTxt('m4-out-done-detail', `${nOk} suất (${dPlan} Gy) + ${nErr} suất (${dErr} Gy)`);
-      setTxt('m4-out-bedrem', `${bedRem.toFixed(2)} Gy`);
-      setTxt('m4-out-nrem', `Cho ${nRem} suất thực tế còn lại`);
+    // 3. Bước 2: Tính BED bướu còn thiếu
+    let bed_missing_t = bed_target_tumor - bed_rx_t;
 
-      let dComp = 0;
-      if (bedRem > 0) {
-        const a = nRem / ab;
-        const b = nRem;
-        const c = -bedRem;
-        dComp = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
-      }
+    // 4. Bước 3: Giải phương trình bậc hai tìm liều bù d_new cho các suất còn lại
+    let A = n_rem / ab_t;
+    let B = n_rem;
+    let C = -bed_missing_t;
 
-      // Cross-check Late Tissue BED (alpha/beta = 3 Gy)
-      const abLate = 3;
-      const bed3Target = nPlan * dPlan * (1 + dPlan / abLate);
-      const bed3Actual = nOk * dPlan * (1 + dPlan / abLate) + nErr * dErr * (1 + dErr / abLate) + nRem * dComp * (1 + dComp / abLate);
+    let delta = B * B - 4 * A * C;
+    let d_new = (-B + Math.sqrt(delta)) / (2 * A);
 
-      setTxt('m4-out-dcomp', `${dComp.toFixed(3)} Gy`);
-      const safeEl = getEl('m4-out-safety');
-      if (safeEl) {
-        const diff3 = bed3Actual - bed3Target;
-        safeEl.textContent = `BED3 thực tế: ${bed3Actual.toFixed(2)} vs Mục tiêu ${bed3Target.toFixed(2)} Gy`;
-        safeEl.className = `figure-delta ${diff3 <= 0.5 ? 'ok' : 'err'}`;
-      }
+    // 5. Kiểm tra tác động lên Mô lành muộn (BED normal)
+    let bed_p1_n = n1 * d1 * (1 + d1 / ab_n);
+    let bed_p2_n = n2 * d2 * (1 + d2 / ab_n);
+    let bed_p3_n = n_rem * d_new * (1 + d_new / ab_n);
+    let bed_total_normal = bed_p1_n + bed_p2_n + bed_p3_n;
+    let diff_normal = bed_total_normal - bed_target_normal;
 
-      if (alertBox) {
-        if (bedRem <= 0) {
-          alertBox.className = 'callout err';
-          alertBox.textContent = `Cảnh báo: BED đã nhận (${bedDone.toFixed(2)} Gy) đã vượt mục tiêu kế hoạch (${bedTarget.toFixed(2)} Gy)! Cần hội chẩn ngưng chiếu sớm.`;
-        } else {
-          alertBox.className = 'callout ok';
-          alertBox.innerHTML = `<strong>Khuyến cáo hiệu chỉnh:</strong> Trong ${nRem} suất còn lại, điều chỉnh liều xuống <strong>${dComp.toFixed(3)} Gy/suất</strong> (thay cho ${dPlan} Gy) để tổng BED<sub>${ab}</sub> đạt chính xác ${bedTarget.toFixed(2)} Gy.`;
-        }
-      }
+    // Hiển thị kết quả
+    let resBox = document.getElementById('m4_result');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `
+        <h4 style="color:var(--primary-navy, #1a365d); margin-bottom:8px;">KẾT QUẢ MÔ PHỎNG XỬ LÝ CA LÂM SÀNG MODULE 4:</h4>
+        • <b>BED Bướu kế hoạch mục tiêu:</b> ${bed_target_tumor.toFixed(3)} Gy<sub>${ab_t}</sub> (Tổng kế hoạch: ${D_plan.toFixed(1)} Gy / ${n_plan} lần)<br>
+        • <b>BED Bướu đã nhận (15 suất đúng + 4 suất nhầm):</b> ${bed_rx_t.toFixed(3)} Gy<sub>${ab_t}</sub><br>
+        • <b>BED Bướu còn thiếu:</b> ${bed_missing_t.toFixed(3)} Gy<sub>${ab_t}</sub><br>
+        • <b style="color:var(--accent-blue, #2563eb); font-size:13pt;">Liều hiệu chỉnh bù cho ${n_rem} suất còn lại (d<sub>mới</sub>): ${d_new.toFixed(3)} Gy/lần</b> 
+          <i>(Giảm nhẹ từ ${d1} Gy/lần để bù lại liều quá tải trước đó)</i><br><br>
+        <div style="background:white; padding:10px; border-radius:4px; border:1px solid #cbd5e1;">
+            <b>ĐÁNH GIÁ MÔ LÀNH MUỘN (&alpha;/&beta; = ${ab_n} Gy):</b><br>
+            • BED Mô lành kế hoạch: ${bed_target_normal.toFixed(2)} Gy<sub>${ab_n}</sub><br>
+            • BED Mô lành thực tế cuối cùng: <b>${bed_total_normal.toFixed(2)} Gy<sub>${ab_n}</sub></b> 
+              (Mức chênh lệch: <span style="color:${diff_normal > 0 ? '#d97706' : '#16a34a'}; font-weight:bold;">${diff_normal >= 0 ? '+' : ''}${diff_normal.toFixed(2)} Gy<sub>${ab_n}</sub></span>)
+        </div>
+    `;
 
-      renderM4Timeline(nOk, dPlan, nErr, dErr, nRem, dComp);
-      persistState();
+    // 6. Vẽ Timeline tô màu
+    let timeline = document.getElementById('timeline');
+    timeline.innerHTML = '';
+    for (let i = 1; i <= n1; i++) {
+        timeline.innerHTML += `<div class="timeline-box box-correct" style="width:26px; height:26px; background:#16a34a; color:white; display:flex; align-items:center; justify-content:center; font-size:8pt; font-weight:bold; border-radius:4px;" title="Suất ${i}: Đúng ${d1}Gy">${i}</div>`;
     }
-
+    for (let i = 1; i <= n2; i++) {
+        let idx = n1 + i;
+        timeline.innerHTML += `<div class="timeline-box box-error" style="width:26px; height:26px; background:#dc2626; color:white; display:flex; align-items:center; justify-content:center; font-size:8pt; font-weight:bold; border-radius:4px;" title="Suất ${idx}: Nhầm ${d2}Gy">${idx}</div>`;
+    }
+    for (let i = 1; i <= n_rem; i++) {
+        let idx = n1 + n2 + i;
+        timeline.innerHTML += `<div class="timeline-box box-adjusted" style="width:26px; height:26px; background:#2563eb; color:white; display:flex; align-items:center; justify-content:center; font-size:8pt; font-weight:bold; border-radius:4px;" title="Suất ${idx}: Bù ${d_new.toFixed(3)}Gy">${idx}</div>`;
+    }
+}
     function renderM4Timeline(nOk, dPlan, nErr, dErr, nRem, dComp) {
       const container = getEl('m4-timeline');
       if (!container) return;
